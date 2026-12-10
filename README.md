@@ -37,7 +37,7 @@ ShiftBridge uses a clean, white-first B2B SaaS interface tailored for industrial
 - **Framework:** Next.js 15 (App Router)
 - **UI & Language:** React 19, TypeScript 5
 - **Styling & Icons:** Tailwind CSS v4, Lucide React
-- **Testing:** Vitest
+- **Testing:** Vitest (unit tests), Playwright (E2E & responsive visual QA)
 
 ## Architecture
 
@@ -53,7 +53,7 @@ ShiftBridge uses a clean, white-first B2B SaaS interface tailored for industrial
 ```text
 ShiftBridge/
 ├── .github/workflows/ci.yml
-├── docs/                        # Milestone 0 & 0.5 product discovery & validation docs
+├── docs/                        # Milestone 0, 0.5 & 1 discovery, validation & QA docs
 ├── public/
 ├── src/
 │   ├── app/                     # Next.js App Router pages (/, /issues, /handover, /teams, /settings)
@@ -61,9 +61,12 @@ ShiftBridge/
 │   ├── context/                 # WorkspaceContext
 │   ├── lib/                     # domain-service, repository, seed-data, unit tests
 │   └── types/                   # TypeScript domain definitions
+├── tests/
+│   └── e2e/                     # Playwright browser QA & responsive visual specs
 ├── CONTRIBUTING.md
 ├── package.json
 ├── package-lock.json
+├── playwright.config.ts
 └── README.md
 ```
 
@@ -83,8 +86,11 @@ npm.cmd ci
 npm.cmd run dev
 npm.cmd run typecheck
 npm.cmd test
+npm.cmd run test:e2e
 npm.cmd run build
 ```
+
+See [docs/QA_REPORT.md](docs/QA_REPORT.md) for Milestone 1.1 & 1.2 browser QA results and [docs/ROADMAP.md](docs/ROADMAP.md) for full milestone details.
 
 ## Roadmap
 

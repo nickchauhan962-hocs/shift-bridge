@@ -13,6 +13,9 @@
 # Coverage & test artifacts
 /coverage/
 *.lcov
+/artifacts/
+/playwright-report/
+/test-results/
 
 # Logs
 *.log
