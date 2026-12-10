@@ -269,12 +269,19 @@ export default function IssuesPage() {
                   return (
                     <tr
                       key={issue.id}
+                      tabIndex={0}
                       onClick={() => setSelectedIssueId(issue.id)}
-                      className="hover:bg-[#EAF0FF]/45 cursor-pointer transition-colors"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedIssueId(issue.id);
+                        }
+                      }}
+                      className="hover:bg-[#EAF0FF]/45 focus:bg-[#EAF0FF]/45 focus:outline-none cursor-pointer transition-colors"
                     >
                       <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-[#244BD7]">
+                        <div className="flex items-start gap-2">
+                          <span className="font-mono text-xs font-semibold text-[#244BD7] whitespace-nowrap shrink-0 mt-0.5">
                             {issue.code}
                           </span>
                           <span className="font-medium text-[#202735]">
